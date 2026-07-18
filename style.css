@@ -6,7 +6,7 @@
 
 h1 {
   background-color: #081b31;
-  color: #fff;
+  color: #a1dee8;
   height: 5rem;
   line-height: 5rem;
 }
@@ -59,10 +59,18 @@ img {
 }
 
 #msg {
-  background-color: #081b31;
+  background-color: #081131;
   color: #fff;
   font-size: 2rem;
   display: inline;
   padding: 1rem;
   border-radius: 1rem;
+}
+
+#overwin {
+    margin-top: 20px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #222;
+    text-align: center;
 }

@@ -6,6 +6,7 @@ const msg = document.querySelector("#msg");
 
 const userScorePara = document.querySelector("#user-score");
 const compScorePara = document.querySelector("#comp-score");
+const overWin = document.querySelector("#overwin");
 
 const genCompChoice = () => {
   const options = ["rock", "paper", "scissors"];
@@ -13,9 +14,20 @@ const genCompChoice = () => {
   return options[randIdx];
 };
 
+const updateOverallWinner = () => {
+  if (userScore > compScore) {
+    overWin.innerText = "🏆 Overall Winner: You";
+  } else if (compScore > userScore) {
+    overWin.innerText = "🏆 Overall Winner: Computer";
+  } else {
+    overWin.innerText = "🤝 Overall: It's a Tie";
+  }
+};
+
 const drawGame = () => {
   msg.innerText = "Game was Draw. Play again.";
   msg.style.backgroundColor = "#081b31";
+  updateOverallWinner();
 };
 
 const showWinner = (userWin, userChoice, compChoice) => {
@@ -30,27 +42,26 @@ const showWinner = (userWin, userChoice, compChoice) => {
     msg.innerText = `You lost. ${compChoice} beats your ${userChoice}`;
     msg.style.backgroundColor = "red";
   }
+
+  updateOverallWinner();
 };
 
 const playGame = (userChoice) => {
-  //Generate computer choice
   const compChoice = genCompChoice();
 
   if (userChoice === compChoice) {
-    //Draw Game
     drawGame();
   } else {
     let userWin = true;
+
     if (userChoice === "rock") {
-      //scissors, paper
       userWin = compChoice === "paper" ? false : true;
     } else if (userChoice === "paper") {
-      //rock, scissors
       userWin = compChoice === "scissors" ? false : true;
     } else {
-      //rock, paper
       userWin = compChoice === "rock" ? false : true;
     }
+
     showWinner(userWin, userChoice, compChoice);
   }
 };
